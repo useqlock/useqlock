@@ -49,7 +49,7 @@ The fork test runs against Robinhood Chain: `forge test --match-contract QlockFo
 
 ### What was checked for this snapshot
 
-12 Dec 2026 (UTC), Node.js 25.8.2, forge 1.5.1: `npm run typecheck` exit 0; `npm test` 60 pass / 0 fail (includes the NIST ACVP SLH-DSA-SHA2-128s key generation, signature verification and deterministic signing vectors); `npm run build` 26 routes; `forge test` 30 passed, 1 skipped without a fork (QlockRegistryTest unit + hostile + fuzz, QlockInvariantTest, QlockForkTest); fork run on Robinhood Chain 2 passed. A local browser run (anvil with chain id 4663, Chrome, injected wallet) passed 38 checks, including register, announce with an SLH-DSA signature, revoke and re-announce, and the SLH-DSA check in the browser. The X proof against real posts was not run end to end, because the registry is not deployed: its rules are covered by the unit tests.
+12 Dec 2026 (UTC), Node.js 25.8.2, forge 1.5.1: `npm run typecheck` exit 0; `npm test` 68 pass / 0 fail (includes the NIST ACVP SLH-DSA-SHA2-128s key generation, signature verification and deterministic signing vectors); `npm run build` 26 routes; `forge test` 30 passed, 1 skipped without a fork (QlockRegistryTest unit + hostile + fuzz, QlockInvariantTest, QlockForkTest); fork run on Robinhood Chain 2 passed. A local browser run (anvil with chain id 4663, Chrome, injected wallet) passed 44 checks, including register, announce with an SLH-DSA signature, revoke and re-announce, the SLH-DSA check in the browser, and the handle page listing proven claims before unproven ones. The X proof against real posts was not run end to end, because the registry is not deployed: its rules are covered by the unit tests.
 
 ## Look at the site
 
@@ -93,7 +93,7 @@ The site offers to add it when you connect.
 
 - Robinhood Chain RPC (official endpoint, or `NEXT_PUBLIC_ROBINHOOD_RPC_URL` / `ROBINHOOD_RPC_URL`): every claim, announcement and token name. The browser reads it directly and falls back to this site's read-only relay, which forwards reads only and never transactions.
 - The registry's event history is read with `eth_getLogs` from the deploy block and then extended block by block; ranges that could not be read are named on the page.
-- X posts: publish.x.com (embed) and cdn.syndication.twimg.com, then two public read-only mirrors when neither answers. Cached 10 minutes, 1 minute when X could not be read. If no source answers, the claim shows "X not reachable" and does not count.
+- X posts: publish.x.com (embed) and cdn.syndication.twimg.com, then two public read-only mirrors only when neither can be reached (if X says the post is gone, it is "not found" and no mirror is asked; a result read from a mirror names it). Cached 10 minutes, 1 minute when X could not be read. If no source answers, the claim shows "X not reachable" and does not count.
 - Token names and symbols come from the token contracts themselves and are not checked. Values that could not be read show "—".
 
 ## Token

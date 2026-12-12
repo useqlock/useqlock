@@ -7,7 +7,7 @@ import { CONTRACTS, EXAMPLE, exampleReady, lookalikeReady, registryLive } from "
 import { CheckIcon, CloseIcon, ExternalIcon } from "@/components/site/Icons";
 import { NOT_A_GUARANTEE, WHERE } from "@/lib/qlock/copy";
 import { normalizeHandle } from "@/lib/qlock/message";
-import { STATUS_WORDS, type ProofStatus } from "@/lib/qlock/xpost";
+import { STATUS_WORDS, mirrorNote, type ProofStatus } from "@/lib/qlock/xpost";
 import { HEADLINE, hoursAgo, proofOrder, sameSymbol, verdict, type ClaimRow, type Verdict } from "@/lib/qlock/verdict";
 import { checkSlh, claimsFor, signerAnnouncements, tokenInfo, tokenSignerList, xproof, type SlhCheck, type TokenInfo, type XProofAnswer } from "@/lib/qlock/browser";
 import { explain } from "@/lib/client";
@@ -333,6 +333,7 @@ function ClaimTable({ res }: { res: Result }) {
                       account id {p.accountId ?? "not given"}
                       {p.createdAt ? `, posted ${utc(p.createdAt)}` : ""}
                       {p.edited ? ", edited" : ""}, checked {utc(p.checkedAt)}
+                      {p.mirror ? <span className="block">{mirrorNote(p.mirror)}</span> : null}
                     </span>
                   ) : p && p.status !== "unreachable" && r.proofPostId !== "0" ? (
                     <span className="ql-small block">proof no longer valid or never valid (checked {utc(p.checkedAt)})</span>

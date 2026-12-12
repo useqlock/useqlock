@@ -38,11 +38,18 @@ export function SiteFooter() {
           {COLS.map((c) => (
             <div key={c.title} className="grid content-start gap-1.5">
               <h3>{c.title}</h3>
-              {c.links.map(([href, label]) => (
-                <Link key={href} href={href}>
-                  {label}
-                </Link>
-              ))}
+              {c.links.map(([href, label]) =>
+                // API routes and llms.txt are not pages: a plain link, so Next does not prefetch them as pages.
+                href.startsWith("/api/") || href === "/llms.txt" ? (
+                  <a key={href} href={href}>
+                    {label}
+                  </a>
+                ) : (
+                  <Link key={href} href={href}>
+                    {label}
+                  </Link>
+                ),
+              )}
               {c.title === "Project" && BRAND.hasX ? (
                 <a href={BRAND.x} target="_blank" rel="noreferrer">
                   X {BRAND.xHandle}

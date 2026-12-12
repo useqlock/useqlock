@@ -3,8 +3,9 @@
  * post a claim names and applies judgePost() to what comes back.
  *
  * Sources, in order: X's public embed endpoint (publish.x.com/oembed: current author handle + post text), X's syndication
- * endpoint (cdn.syndication.twimg.com: also the numeric account id and the post time). When neither answers, two public
- * read-only mirrors (api.fxtwitter.com, api.vxtwitter.com) are tried. If two sources answer and name different authors,
+ * endpoint (cdn.syndication.twimg.com: also the numeric account id and the post time). If they answer that the post is gone,
+ * it is not found. Only when neither of them can be reached are two public read-only mirrors (api.fxtwitter.com,
+ * api.vxtwitter.com) tried, and the result then names the mirror it was read from. If two sources answer and name different authors,
  * the claim is not proven.
  *
  * A claim (registration) is PROVEN when the post it names:
@@ -122,6 +123,18 @@ export function excerpt(text: string, max = 260): string {
   const one = text.replace(/\s+/g, " ").trim();
   return one.length > max ? `${one.slice(0, max - 1)}…` : one;
 }
+
+/** Names of X's own endpoints; any other source name is a read-only mirror. */
+export const OFFICIAL_SOURCES = ["publish.x.com (embed)", "cdn.syndication.twimg.com"] as const;
+
+/** The mirror a post was read from (sources answered by none of X's own endpoints), or null. */
+export function mirrorSource(sources: readonly string[]): string | null {
+  if (!sources.length || sources.some((s) => (OFFICIAL_SOURCES as readonly string[]).includes(s))) return null;
+  return sources[0];
+}
+
+/** The line a badge shows when the post came from a mirror. */
+export const mirrorNote = (mirror: string) => `Read from ${mirror}: X's own endpoints did not answer.`;
 
 export const STATUS_WORDS: Record<ProofStatus, string> = {
   proven: "Valid X proof: the post's current author is this handle and it contains the proof line for this chain, registry and signer.",

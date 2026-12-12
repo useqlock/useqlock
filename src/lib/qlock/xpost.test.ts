@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { combine, judgePost, parseFx, parseOembed, parseSyndication, parseVx, type PostData } from "./xpost";
+import { combine, judgePost, mirrorNote, mirrorSource, parseFx, parseOembed, parseSyndication, parseVx, type PostData } from "./xpost";
 
 const claim = { handle: "project", signer: "0x00000000000000000000000000000000000000aa", registry: "0x00000000000000000000000000000000000000bb", chainId: 4663 };
 const line = "QLOCK proof | chain 4663 | registry 0x00000000000000000000000000000000000000BB | signer 0x00000000000000000000000000000000000000Aa | handle @Project";
@@ -55,4 +55,12 @@ test("combine: authors that disagree between sources fail; missing fields are fi
   assert.equal(c?.post.createdAt, 7);
   assert.equal(combine([a, post({ author: "other" })])?.disagree, true);
   assert.equal(combine([]), null);
+});
+
+test("mirrorSource names a mirror only when no X endpoint answered", () => {
+  assert.equal(mirrorSource([]), null);
+  assert.equal(mirrorSource(["cdn.syndication.twimg.com"]), null);
+  assert.equal(mirrorSource(["publish.x.com (embed)", "cdn.syndication.twimg.com"]), null);
+  assert.equal(mirrorSource(["api.vxtwitter.com"]), "api.vxtwitter.com");
+  assert.match(mirrorNote("api.fxtwitter.com"), /^Read from api\.fxtwitter\.com: X's own endpoints did not answer\.$/);
 });

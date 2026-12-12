@@ -26,7 +26,7 @@ export async function GET(request: Request) {
     if (!handle) handle = (await readIndex({ fresh: true }))?.handles[r.handleHash];
     if (!handle) return NextResponse.json({ error: "The handle text of this claim was not found in the event history yet. Try again in a minute." }, { status: 503 });
     const proof = await checkProof(handle, r.signer, r.proofPostId);
-    return ok({ id, handle, signer: r.signer, proofPostId: r.proofPostId.toString(), retiredAt: r.retiredAt, registeredAt: r.registeredAt, where: "Read on the QLOCK server from X's public embed and syndication endpoints (read-only mirrors only when those do not answer); open postUrl to see the post yourself.", ...proof }, 30);
+    return ok({ id, handle, signer: r.signer, proofPostId: r.proofPostId.toString(), retiredAt: r.retiredAt, registeredAt: r.registeredAt, where: "Read on the QLOCK server from X's public embed and syndication endpoints (read-only mirrors only when neither can be reached; then the mirror field names the one used); open postUrl to see the post yourself.", ...proof }, 30);
   } catch (e) {
     return fail(e);
   }

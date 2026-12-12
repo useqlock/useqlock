@@ -8,12 +8,12 @@ import { HOME_DESCRIPTION, HOME_TITLE, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({ path: "/", title: HOME_TITLE, description: HOME_DESCRIPTION });
 
-/** The two tilted result cards of the hero: labelled drawings of the result layout. No handle or address in them is real. */
+/** The two tilted result cards of the hero: each labelled "Example layout, not a real result". No handle or address in them is real. */
 function HeroCards() {
   return (
     <div className="ql-hero-stage" aria-hidden="true">
       <div className="ql-cacard a">
-        <p className="ql-label !text-[rgb(244_246_239/0.5)]">Result layout · signed</p>
+        <p className="ql-label !text-[rgb(244_246_239/0.5)]">Example layout, not a real result</p>
         <div className="mt-3 flex items-center gap-3">
           <svg className="ql-stamp ql-rise" width="44" height="44" viewBox="0 0 44 44">
             <circle className="ring" cx="22" cy="22" r="19" fill="none" stroke="#ccff00" strokeWidth="4" />
@@ -29,7 +29,7 @@ function HeroCards() {
         </div>
       </div>
       <div className="ql-cacard b">
-        <p className="ql-label !text-[rgb(0_0_0/0.5)]">Result layout · not signed</p>
+        <p className="ql-label !text-[rgb(0_0_0/0.5)]">Example layout, not a real result</p>
         <p className="mt-3 text-[22px] font-extrabold leading-tight">Not signed by @handle</p>
         <span className="mt-3 block h-3 w-2/3 rounded bg-black/15" />
         <p className="mt-3 text-[13px] text-black/75">The addresses @handle did sign are listed under it.</p>

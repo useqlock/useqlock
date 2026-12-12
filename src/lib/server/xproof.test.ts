@@ -33,3 +33,39 @@ test("two sources naming different authors fail the claim; deleted posts are not
   const g: Fetcher = async () => ({ kind: "missing" });
   assert.equal((await checkProof("project", signer, 77n, g)).status, "not-found");
 });
+
+test("both X endpoints say the post is gone: not-found at once, no mirror is asked", async () => {
+  const asked: string[] = [];
+  const f: Fetcher = async (m) => (asked.push(m.name), m.name.startsWith("api.") ? post("project") : { kind: "missing" });
+  const r = await checkProof("project", signer, 77n, f);
+  assert.equal(r.status, "not-found");
+  assert.deepEqual(asked.sort(), ["cdn.syndication.twimg.com", "publish.x.com (embed)"]);
+  assert.equal(r.mirror, null);
+});
+
+test("one X endpoint says gone and the other is down: still not-found, no mirror", async () => {
+  const asked: string[] = [];
+  const f: Fetcher = async (m) => (asked.push(m.name), m.name.startsWith("api.") ? post("project") : m.name.startsWith("cdn.") ? { kind: "missing" } : { kind: "down" });
+  assert.equal((await checkProof("project", signer, 77n, f)).status, "not-found");
+  assert.equal(asked.length, 2);
+});
+
+test("both X endpoints unreachable: the mirror answers and the result names it", async () => {
+  const asked: string[] = [];
+  const f: Fetcher = async (m) => (asked.push(m.name), m.name === "api.fxtwitter.com" ? { ...post("project"), source: m.name } : { kind: "down" });
+  const r = await checkProof("project", signer, 77n, f);
+  // Read and judged (the registry in the line is empty before deploy, so the judgement itself is not "proven" here).
+  assert.equal(r.author, "project");
+  assert.notEqual(r.status, "unreachable");
+  assert.equal(r.mirror, "api.fxtwitter.com");
+  assert.deepEqual(r.sources, ["api.fxtwitter.com"]);
+  assert.deepEqual(asked, [...asked.slice(0, 2), "api.fxtwitter.com"]);
+  assert.equal(asked.length, 3);
+});
+
+test("a post from X's own endpoint has no mirror name", async () => {
+  const f: Fetcher = async (m) => (m.name.startsWith("cdn.") ? { ...post("project", "9"), source: m.name } : { kind: "down" });
+  const r = await checkProof("project", signer, 77n, f);
+  assert.equal(r.accountId, "9");
+  assert.equal(r.mirror, null);
+});

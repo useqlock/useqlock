@@ -48,8 +48,8 @@ export default function Docs() {
         <p className="ql-body">The post must be written by the claimed handle (its handle at the time of the check) and contain the proof line: chain id, registry address, signer address and handle. A post for another signer, registry or chain does not count, and a renamed account stops proving its old handle. Text to post:</p>
         <pre className="ql-note ql-mono ql-break whitespace-pre-wrap text-ink">{proofPostText({ handle: "project", signer: "0x<signer address>", registry: CONTRACTS.registry || "0x<registry address>", chainId: CHAIN.id })}</pre>
         <p className="ql-body">
-          The server reads the post from X&apos;s public embed endpoint and X&apos;s syndication endpoint (which also gives the numeric account id and the post time); when neither answers, two
-          public read-only mirrors are tried. If two sources name different authors, the claim is not proven. Results are cached for 10 minutes (1 minute when X could not be read). A deleted
+          The server reads the post from X&apos;s public embed endpoint and X&apos;s syndication endpoint (which also gives the numeric account id and the post time). If X says the post is gone, it is not found and no
+          mirror is asked; only when neither of X&apos;s endpoints can be reached are two public read-only mirrors tried, and the result then names the mirror it came from. If two sources name different authors, the claim is not proven. Results are cached for 10 minutes (1 minute when X could not be read). A deleted
           or protected post stops counting at the next check; an edited post is read as it is now.
         </p>
       </section>
@@ -103,7 +103,7 @@ export default function Docs() {
         <h2 className="ql-h2">Data sources and limits</h2>
         <ul className="ql-body grid list-disc gap-2 pl-5">
           <li>Chain data: the {CHAIN.name} RPC, read through this site&apos;s read-only relay (it forwards reads, never transactions). Event history: getLogs on the official RPC from the deploy block.</li>
-          <li>X posts: two public read-only mirrors of X&apos;s post API. If both fail, the result says &ldquo;X not reachable&rdquo; and never counts as proven.</li>
+          <li>X posts: X&apos;s public embed and syndication endpoints; two public read-only mirrors only when neither of those can be reached (the result names the mirror). If every source fails, the result says &ldquo;X not reachable&rdquo; and never counts as proven.</li>
           <li>Token names and symbols come from the token contracts themselves and are not checked. Symbols are compared trimmed and case-insensitive after removing invisible characters.</li>
           <li>{NOT_A_GUARANTEE}</li>
         </ul>

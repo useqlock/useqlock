@@ -104,7 +104,7 @@ export async function checkSlh(signer: string, token: string): Promise<SlhCheck>
   return ok ? { state: "valid", tx: where.tx, publicKey: a.slhPublicKey, signatureBytes: (sig.length - 2) / 2, ms } : { state: "invalid", tx: where.tx, reason: "The SLH-DSA signature does not verify against the signer's key." };
 }
 
-export type XProofAnswer = { status: import("./xpost").ProofStatus; postUrl: string | null; author: string | null; accountId: string | null; createdAt: number | null; edited: boolean; text: string | null; sources: string[]; checkedAt: number; handle?: string };
+export type XProofAnswer = { status: import("./xpost").ProofStatus; postUrl: string | null; author: string | null; accountId: string | null; createdAt: number | null; edited: boolean; text: string | null; sources: string[]; mirror?: string | null; checkedAt: number; handle?: string };
 
 /** The server-side X check of one claim (id), see /api/xproof. */
 export async function xproof(id: number): Promise<XProofAnswer> {

@@ -170,8 +170,39 @@ const W = [360, 390, 768, 1024, 1440];
   ok("one-click example waits for the first team proof", ((await page.locator("[data-testid=example-state]").textContent()) ?? "").includes("Waiting for the first team proof"));
   await page.goto(`${BASE}/handle/qlteam`);
   ok("handle page lists both registrants", (await page.locator("[data-testid=handle-claims] tbody tr").count()) === 2);
+  // QL-2 on the handle page: the proven group comes first, claims without a valid X proof follow under the red label.
+  const order = await page.evaluate(() => {
+    const pr = document.querySelector("[data-testid=group-proven]");
+    const un = document.querySelector("[data-testid=group-unproven]");
+    return pr && un ? Boolean(pr.compareDocumentPosition(un) & Node.DOCUMENT_POSITION_FOLLOWING) : null;
+  });
+  ok("handle page: proven group listed before unproven claims", order === true, String(order));
+  ok("handle page: no claim of a local chain is in the proven group", (await page.locator("[data-testid=claims-proven] tbody tr").count()) === 0);
+  const label = page.locator("[data-testid=unproven-label]");
+  const labelText = (await label.textContent()) ?? "";
+  const labelRed = await label.evaluate((el) => el.classList.contains("ql-alert") && getComputedStyle(el).color !== getComputedStyle(document.body).color);
+  ok("handle page: red label over unproven claims", labelRed && labelText.includes("@qlteam") && labelText.includes("NO valid X proof: not linked to the account"), labelText);
+  const unStatuses = await page.locator("[data-testid=claims-unproven] [data-status]").evaluateAll((els) => els.map((el) => el.getAttribute("data-status")));
+  ok("handle page: both unproven claims listed, none 'proven'", unStatuses.length === 2 && unStatuses.every((st) => st !== "proven"), JSON.stringify(unStatuses));
   await page.goto(`${BASE}/signers`);
   ok("event log lists announces and the revoke", ((await page.locator("[data-testid=event-log]").textContent()) ?? "").includes("revoked"));
+  await ctx.close();
+}
+
+// 4b. Crawlers may read /api/proof and /api/health; footer API links are plain links (no page prefetch of an API route)
+{
+  const robots = await fetch(`${BASE}/robots.txt`).then((r) => r.text());
+  ok("robots.txt allows /api/proof and /api/health, disallows /api/", /Allow: \/api\/proof/.test(robots) && /Allow: \/api\/health/.test(robots) && /Disallow: \/api\//.test(robots), robots.replace(/\n/g, " | "));
+  const { ctx, page } = await actor(null);
+  const rscApi = [];
+  page.on("request", (r) => {
+    if (/\/api\/(proof|health)/.test(r.url()) && (r.headers()["rsc"] === "1" || r.url().includes("_rsc="))) rscApi.push(r.url());
+  });
+  await page.goto(BASE + "/");
+  await page.locator("footer").scrollIntoViewIfNeeded();
+  await page.locator("footer a[href='/api/proof']").hover();
+  await page.waitForTimeout(1500);
+  ok("footer /api links are not prefetched as pages", rscApi.length === 0, rscApi.join(" "));
   await ctx.close();
 }
 

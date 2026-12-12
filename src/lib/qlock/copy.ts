@@ -3,6 +3,14 @@
  * page can soften them.
  */
 
+import { NEW_KEY_HOURS } from "./verdict";
+
+/** The new-key warning window in words, read from the same constant the check uses ("72 hours"). */
+export const NEW_KEY_WINDOW = `${NEW_KEY_HOURS} hours`;
+
+/** Docs answer to "What if our X account is taken over?". */
+export const TAKEOVER_ANSWER = `The attacker can post a new address and claim the handle with a new key. QLOCK shows every proven key with its age, warns when there is more than one or when one is less than ${NEW_KEY_WINDOW} old, and you can retire a claim and revoke announcements from the old key's wallet at any time.`;
+
 /** Under every check result (the order's risk: people reading "signed" as "safe"). */
 export const NOT_A_GUARANTEE =
   "Signed means the registered key announced this address. It says nothing about the token's safety; a green result is not a safety guarantee. If the X account itself is taken over, the attacker can register a new key: look at the key's age and history.";

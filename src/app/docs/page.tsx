@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { BRAND, CHAIN, explorerAddress } from "@/config/brand";
 import { CONTRACTS, POWERS, registryLive } from "@/config/contracts";
-import { LOCKS_NOTHING, NOT_A_GUARANTEE, SLH_NOTE, WHERE } from "@/lib/qlock/copy";
+import { LOCKS_NOTHING, NEW_KEY_WINDOW, NOT_A_GUARANTEE, SLH_NOTE, TAKEOVER_ANSWER, WHERE } from "@/lib/qlock/copy";
 import { proofPostText } from "@/lib/qlock/message";
 import { faqLd, ldJson, pageMeta } from "@/lib/seo";
 
@@ -11,7 +11,7 @@ const FAQ = [
   { q: "Does a signed CA say anything about the token itself?", a: NOT_A_GUARANTEE },
   { q: "Does QLOCK lock liquidity or tokens?", a: LOCKS_NOTHING },
   { q: "Can someone else claim my handle?", a: "Yes, anyone can claim any handle, and every claim is listed. A claim counts only when the X post it names was written by that handle and contains the claimer's address. An impostor cannot post from your account." },
-  { q: "What if our X account is taken over?", a: "The attacker can post a new address and claim the handle with a new key. QLOCK shows every proven key with its age, warns when there is more than one or when one is less than 7 days old, and you can retire a claim and revoke announcements from the old key's wallet at any time." },
+  { q: "What if our X account is taken over?", a: TAKEOVER_ANSWER },
   { q: "Do I need the $QLOCK token?", a: "No. Checking is free and needs no wallet. Registering and announcing cost only Robinhood Chain gas. Token features are a Concept." },
 ];
 
@@ -58,7 +58,7 @@ export default function Docs() {
         <h2 className="ql-h2">Several claims, key age and history</h2>
         <p className="ql-body">
           Claiming a handle reserves nothing, so there is no slot to occupy and nothing to buy back. Every claim of a handle is listed with its date. Only active, proven claims count. If the
-          account posts a second address, both are proven: the check says so, and says when a proven key is less than 7 days old, because that is also what a takeover looks like. A signer
+          account posts a second address, both are proven: the check says so, and says when a proven key is less than {NEW_KEY_WINDOW} old, because that is also what a takeover looks like. A signer
           can retire a claim; its announcements stay on record but no longer count. When a handle has more than 40 claims, the check reads X for the 40 most relevant (active, announced this
           address, named a post) and the handle page lists all of them.
         </p>

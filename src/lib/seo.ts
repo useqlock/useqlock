@@ -1,0 +1,50 @@
+import type { Metadata } from "next";
+import { BRAND, CHAIN, hasGithub } from "@/config/brand";
+import { registrySentence } from "@/config/contracts";
+
+/** Share image version: bump when src/app/opengraph-image.jpg changes. */
+export const OG_V = "96e289e1";
+export const OG_ALT = `${BRAND.name}: check a contract address against the signature of the project's own X-bound signer on ${CHAIN.name}.`;
+
+export const HOME_TITLE = `${BRAND.name} | Check a contract address against the project's own signature`;
+export const HOME_DESCRIPTION = `Fake accounts post fake contract addresses. On ${BRAND.name} a project's signer, bound to its X account by a public post, announces its real contract addresses on ${CHAIN.name}. Paste a CA and an X handle to see if that handle signed it. ${registrySentence()}`;
+
+export function pageMeta({ path, title, description, noindex = false }: { path: string; title: string; description: string; noindex?: boolean }): Metadata {
+  const url = `${BRAND.url}${path === "/" ? "" : path}`;
+  const images = [{ url: `/opengraph-image.jpg?v=${OG_V}`, width: 1200, height: 630, alt: OG_ALT }];
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: url },
+    openGraph: { type: "website", url, siteName: BRAND.name, title, description, locale: "en_US", images },
+    twitter: {
+      card: "summary_large_image",
+      ...(BRAND.hasX ? { site: BRAND.xHandle, creator: BRAND.xHandle } : {}),
+      title,
+      description,
+      images: [{ url: `/opengraph-image.jpg?v=${OG_V}`, alt: OG_ALT }],
+    },
+    robots: noindex ? { index: false, follow: true } : undefined,
+  };
+}
+
+export const siteLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: BRAND.name,
+  url: BRAND.url,
+  description: HOME_DESCRIPTION,
+  ...(BRAND.hasX || hasGithub ? { sameAs: [...(BRAND.hasX ? [BRAND.x] : []), ...(hasGithub ? [BRAND.github] : [])] } : {}),
+  about: { "@type": "Thing", name: `Signed contract addresses on ${CHAIN.name}` },
+};
+
+export function faqLd(items: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })),
+  };
+}
+
+/** JSON-LD as an inline script body; "<" escaped so text can never close the tag. */
+export const ldJson = (data: unknown) => ({ __html: JSON.stringify(data).replace(/</g, "\\u003c") });

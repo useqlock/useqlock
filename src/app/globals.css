@@ -1,0 +1,865 @@
+@import "tailwindcss";
+
+/*
+ * QLOCK. Layout language from the UI reference (measured in referensi/recon-ui/NOTES.txt): a plain fixed navbar, a thin
+ * state strip, one saturated full-width hero block with the text left and tilted objects right, a centred "why" heading,
+ * alternating text / rounded illustration frames, a 2x2 card grid on a tinted band, a dark footer with link columns.
+ * One sans family at weight 800 for headings. Colours: dominant black with the Robinhood Chain green #ccff00.
+ */
+
+@theme {
+  --color-ink: #f4f6ef;
+  --color-muted: rgb(244 246 239 / 0.66);
+  --color-faint: rgb(244 246 239 / 0.42);
+  --color-line: rgb(244 246 239 / 0.1);
+  --color-line2: rgb(244 246 239 / 0.2);
+  --color-night: #000000;
+  --color-coal: #0a0c08;
+  --color-panel: #12150f;
+  --color-panel2: #1a1f15;
+  --color-lime: #ccff00;
+  --color-lime-deep: #9ec400;
+  --color-moss: #1c2611;
+  --color-sage: #2a3520;
+  --color-risk: #ff6b5e;
+  --color-amber: #ffbd59;
+  --font-sans: var(--font-inter), -apple-system, system-ui, sans-serif;
+  --font-mono: var(--font-jbmono), ui-monospace, Menlo, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --good: #ccff00;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+html {
+  background: var(--color-night);
+}
+
+body {
+  background: var(--color-night);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  padding-top: 72px;
+}
+
+::selection {
+  background: var(--color-lime);
+  color: #000;
+}
+
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.294s, background-color 0.294s, border-color 0.294s;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .ql-wrap {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 30px;
+  }
+  @media (max-width: 640px) {
+    .ql-wrap {
+      padding-inline: 20px;
+    }
+  }
+  .ql-display {
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .ql-h1 {
+    font-size: 60px;
+    line-height: 64px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+  .ql-h2 {
+    font-size: 40px;
+    line-height: 44px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .ql-h3 {
+    font-size: 28px;
+    line-height: 32px;
+    font-weight: 800;
+  }
+  @media (max-width: 640px) {
+    .ql-h1 {
+      font-size: 42px;
+      line-height: 46px;
+    }
+    .ql-h2 {
+      font-size: 30px;
+      line-height: 34px;
+    }
+    .ql-h3 {
+      font-size: 22px;
+      line-height: 27px;
+    }
+  }
+  .ql-lead {
+    font-size: 20px;
+    line-height: 28px;
+    color: var(--color-muted);
+  }
+  .ql-body {
+    font-size: 16px;
+    line-height: 25px;
+    color: var(--color-muted);
+  }
+  .ql-small {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-muted);
+  }
+  .ql-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-faint);
+  }
+  .ql-mono {
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+  }
+  .ql-break {
+    overflow-wrap: anywhere;
+  }
+  .ql-link {
+    color: var(--color-lime);
+    text-decoration: underline;
+    text-decoration-color: rgb(204 255 0 / 0.35);
+    text-underline-offset: 3px;
+  }
+  .ql-link:hover {
+    text-decoration-color: var(--color-lime);
+  }
+
+  /* Buttons: radius 8, weight 600, the reference's 0.294 s colour transitions. */
+  .ql-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 9px 19px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 24px;
+    background: var(--color-lime);
+    color: #000;
+    transition: background-color 0.294s, border-color 0.294s, box-shadow 0.294s, color 0.294s, transform 0.294s;
+  }
+  .ql-btn:hover:not(:disabled) {
+    background: #dbff4d;
+    box-shadow: 0 6px 22px -10px rgb(204 255 0 / 0.7);
+  }
+  .ql-btn:disabled {
+    opacity: 0.5;
+  }
+  .ql-btn-dark {
+    background: #000;
+    color: #fff;
+  }
+  .ql-btn-dark:hover:not(:disabled) {
+    background: #1b1b1b;
+    box-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.8);
+  }
+  .ql-btn-ghost {
+    background: transparent;
+    color: var(--color-ink);
+    border-color: var(--color-line2);
+  }
+  .ql-btn-ghost:hover:not(:disabled) {
+    background: rgb(244 246 239 / 0.06);
+    border-color: var(--color-lime);
+    box-shadow: none;
+  }
+  .ql-btn-outline {
+    background: transparent;
+    color: var(--color-lime);
+    border-color: var(--color-lime);
+  }
+  .ql-btn-outline:hover:not(:disabled) {
+    background: rgb(204 255 0 / 0.08);
+  }
+  .ql-btn-sm {
+    min-height: 36px;
+    padding: 6px 14px;
+    font-size: 15px;
+  }
+  .ql-iconbtn {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    color: var(--color-ink);
+    transition: background-color 0.294s;
+  }
+  .ql-iconbtn:hover {
+    background: rgb(244 246 239 / 0.08);
+  }
+
+  /* Navbar (fixed, plain, like the reference) and the state strip under it. */
+  .ql-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    background: rgb(0 0 0 / 0.92);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .ql-header-bar {
+    height: 72px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .ql-nav a {
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    color: var(--color-ink);
+  }
+  .ql-nav a:hover,
+  .ql-nav a[aria-current="page"] {
+    color: var(--color-lime);
+  }
+  .ql-strip {
+    background: #0b1100;
+    border-bottom: 1px solid rgb(204 255 0 / 0.14);
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .ql-navconnect {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding-inline: 16px;
+    border-radius: 8px;
+    background: var(--color-lime);
+    color: #000;
+    font-weight: 600;
+    font-size: 16px;
+    transition: background-color 0.294s, box-shadow 0.294s;
+  }
+  .ql-navconnect:hover {
+    background: #dbff4d;
+  }
+  .ql-navconnect .arr {
+    display: none;
+  }
+  @media (max-width: 420px) {
+    .ql-navconnect .txt {
+      display: none;
+    }
+    .ql-navconnect {
+      padding-inline: 11px;
+    }
+  }
+
+  /* Hero: one saturated block (the reference's coloured hero), black text on Robinhood Chain green. */
+  .ql-hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-lime);
+    color: #000;
+  }
+  .ql-hero .ql-lead {
+    color: rgb(0 0 0 / 0.78);
+  }
+  .ql-hero-stage {
+    position: relative;
+    min-height: 520px;
+  }
+  .ql-cacard {
+    position: absolute;
+    width: 340px;
+    border-radius: 18px;
+    background: #050505;
+    color: var(--color-ink);
+    border: 2px solid #000;
+    box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.65);
+    padding: 20px;
+  }
+  .ql-cacard.a {
+    right: 150px;
+    top: 34px;
+    transform: rotate(-6deg);
+    animation: ql-float-a 6s ease-in-out infinite alternate;
+  }
+  .ql-cacard.b {
+    right: 0;
+    top: 300px;
+    transform: rotate(4deg);
+    background: #f7f7f2;
+    color: #111;
+    animation: ql-float-b 7s ease-in-out infinite alternate;
+  }
+  @keyframes ql-float-a {
+    from {
+      transform: rotate(-6deg) translateY(-6px);
+    }
+    to {
+      transform: rotate(-6deg) translateY(6px);
+    }
+  }
+  @keyframes ql-float-b {
+    from {
+      transform: rotate(4deg) translateY(5px);
+    }
+    to {
+      transform: rotate(4deg) translateY(-7px);
+    }
+  }
+  .ql-stamp circle.ring {
+    stroke-dasharray: 160;
+    stroke-dashoffset: 0;
+  }
+  html.js .ql-stamp.on circle.ring {
+    animation: ql-draw 0.6s var(--ease) 0.3s both;
+  }
+  @keyframes ql-draw {
+    from {
+      stroke-dashoffset: 160;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @media (max-width: 1023px) {
+    .ql-hero-stage {
+      min-height: 480px;
+    }
+    .ql-cacard.a {
+      left: 0;
+      right: auto;
+      top: 10px;
+    }
+    .ql-cacard.b {
+      right: 0;
+      top: 260px;
+    }
+  }
+  @media (max-width: 520px) {
+    .ql-cacard {
+      width: 290px;
+      padding: 16px;
+    }
+    .ql-cacard.a {
+      left: -8px;
+    }
+    .ql-cacard.b {
+      right: -8px;
+      top: 270px;
+    }
+  }
+
+  /* Information rows: rounded tinted frames with drawn illustrations and the dark dot pill. */
+  .ql-frame {
+    position: relative;
+    border-radius: 16px;
+    padding: 16px;
+    overflow: hidden;
+  }
+  .ql-frame.moss {
+    background: var(--color-moss);
+  }
+  .ql-frame.sage {
+    background: var(--color-sage);
+  }
+  .ql-frame.ink {
+    background: #10140c;
+    border: 1px solid rgb(204 255 0 / 0.16);
+  }
+  .ql-pill {
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    display: inline-flex;
+    gap: 6px;
+    padding: 10px 14px;
+    border-radius: 9999px;
+    background: #000;
+  }
+  .ql-pill i {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: rgb(244 246 239 / 0.4);
+    animation: ql-pill 7.2s steps(1) infinite;
+  }
+  .ql-pill i:nth-child(2) {
+    animation-delay: 2.4s;
+  }
+  .ql-pill i:nth-child(3) {
+    animation-delay: 4.8s;
+  }
+  @keyframes ql-pill {
+    0%,
+    33% {
+      background: var(--color-lime);
+    }
+    34%,
+    100% {
+      background: rgb(244 246 239 / 0.4);
+    }
+  }
+  /* Base states are the finished drawing; the loops only start from blank (visible without animation, in hidden tabs too). */
+  .ql-art .type {
+    stroke-dasharray: 340;
+    stroke-dashoffset: 0;
+    animation: ql-type 7.2s var(--ease) infinite;
+  }
+  @keyframes ql-type {
+    0%,
+    5% {
+      stroke-dashoffset: 340;
+    }
+    35%,
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+  .ql-art .slide {
+    animation: ql-slide 7.2s var(--ease) infinite;
+  }
+  @keyframes ql-slide {
+    0%,
+    30% {
+      transform: translateX(-24px);
+      opacity: 0;
+    }
+    42%,
+    100% {
+      transform: none;
+      opacity: 1;
+    }
+  }
+  .ql-art .node {
+    fill: #ccff00;
+    animation: ql-node 7.2s ease infinite;
+  }
+  @keyframes ql-node {
+    0%,
+    20% {
+      fill: transparent;
+    }
+    40%,
+    100% {
+      fill: #ccff00;
+    }
+  }
+
+  /* Band with the 2x2 card grid. */
+  .ql-band {
+    background: #0c0f09;
+    border-block: 1px solid var(--color-line);
+  }
+  .ql-card {
+    background: var(--color-panel);
+    border: 1px solid var(--color-line);
+    border-radius: 10px;
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.02), 0 18px 40px -28px rgb(0 0 0 / 0.9);
+  }
+  .ql-panel {
+    background: var(--color-panel);
+    border: 1px solid var(--color-line);
+    border-radius: 16px;
+  }
+  .ql-field {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--color-line2);
+    background: #050605;
+    color: var(--color-ink);
+    font-size: 16px;
+  }
+  .ql-field:focus {
+    outline: none;
+    border-color: var(--color-lime);
+  }
+  .ql-field::placeholder {
+    color: var(--color-faint);
+  }
+  .ql-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 9px;
+    border-radius: 9999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 20px;
+    border: 1px solid var(--color-line2);
+    color: var(--color-muted);
+    white-space: nowrap;
+  }
+  .ql-chip.good {
+    color: #000;
+    background: var(--color-lime);
+    border-color: var(--color-lime);
+  }
+  .ql-chip.bad {
+    color: #ffd2cd;
+    border-color: rgb(255 107 94 / 0.5);
+    background: rgb(255 107 94 / 0.1);
+  }
+  .ql-chip.warn {
+    color: var(--color-amber);
+    border-color: rgb(255 189 89 / 0.45);
+  }
+  .ql-alert {
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid rgb(255 107 94 / 0.45);
+    background: rgb(255 107 94 / 0.08);
+    color: #ffd2cd;
+    font-size: 14.5px;
+    line-height: 21px;
+  }
+  .ql-note {
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--color-line2);
+    background: rgb(244 246 239 / 0.03);
+    color: var(--color-muted);
+    font-size: 14.5px;
+    line-height: 22px;
+  }
+  .ql-warn {
+    color: var(--color-amber);
+  }
+  .ql-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: var(--color-lime);
+    box-shadow: 0 0 0 3px rgb(204 255 0 / 0.18);
+    flex: none;
+    display: inline-block;
+  }
+  .ql-dot.bad,
+  .ql-dot[data-off="true"] {
+    background: var(--color-risk);
+    box-shadow: 0 0 0 3px rgb(255 107 94 / 0.18);
+  }
+  .ql-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14.5px;
+  }
+  .ql-table th {
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-faint);
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .ql-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--color-line);
+    vertical-align: top;
+  }
+  .ql-table tr:last-child td {
+    border-bottom: 0;
+  }
+
+  /* Check result rows: spinner, then tick or cross. */
+  .ql-step {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 12px;
+    padding: 14px 0;
+    border-top: 1px solid var(--color-line);
+  }
+  .ql-spin {
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    border: 2px solid var(--color-line2);
+    border-left-color: var(--color-lime);
+    animation: ql-spin 0.5s linear infinite;
+  }
+  @keyframes ql-spin {
+    to {
+      transform: rotate(359deg);
+    }
+  }
+  .ql-pop {
+    animation: ql-pop 0.2s var(--ease);
+  }
+  @keyframes ql-pop {
+    from {
+      transform: scale(0.6);
+      opacity: 0;
+    }
+  }
+  .ql-drop {
+    animation: ql-drop 0.24s var(--ease);
+  }
+  @keyframes ql-drop {
+    from {
+      transform: translateY(-8px);
+      opacity: 0;
+    }
+  }
+
+  /* Wallet dialog and account menu (structure from the shared wallet pattern; look is this site's). */
+  .ql-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: rgb(0 0 0 / 0.72);
+  }
+  .ql-modal-box {
+    width: 100%;
+    max-width: 440px;
+    max-height: calc(100dvh - 32px);
+    display: flex;
+    flex-direction: column;
+    border-radius: 12px;
+    background: var(--color-panel);
+    border: 1px solid var(--color-line2);
+    box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.9);
+    overflow: hidden;
+  }
+  .ql-modal-head {
+    display: flex;
+    gap: 12px;
+    padding: 20px 20px 10px;
+  }
+  .ql-modal-head h2 {
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0 0 6px;
+  }
+  .ql-modal-head p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--color-muted);
+    margin: 0;
+  }
+  .ql-modal-body {
+    overflow-y: auto;
+    padding: 6px 14px 14px;
+    display: grid;
+    gap: 14px;
+  }
+  .ql-modal-foot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border-top: 1px solid var(--color-line);
+    font-size: 13px;
+    color: var(--color-muted);
+  }
+  .ql-wgroup-label {
+    display: flex;
+    gap: 8px;
+    padding: 0 6px 6px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-faint);
+  }
+  .ql-wrow {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    text-align: left;
+    font-size: 15px;
+    transition: background-color 0.294s;
+  }
+  .ql-wrow small {
+    display: block;
+    font-size: 12px;
+    color: var(--color-faint);
+  }
+  .ql-wrow:hover:not(:disabled):not([aria-disabled="true"]) {
+    background: rgb(244 246 239 / 0.06);
+  }
+  .ql-wrow:disabled,
+  .ql-wrow[aria-disabled="true"] {
+    opacity: 0.55;
+  }
+  .ql-wrow .go {
+    font-size: 13px;
+    color: var(--color-lime);
+  }
+  .ql-wrow img,
+  .ql-wrow .ph {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+  .ql-acct {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding-inline: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--color-line2);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    min-width: 0;
+  }
+  .ql-acct .chev {
+    color: var(--color-muted);
+    line-height: 1;
+  }
+  .ql-avatar {
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    display: inline-grid;
+    place-items: center;
+    background: conic-gradient(from 40deg, #ccff00, #1f2a00, #ccff00);
+    flex: none;
+  }
+  .ql-avatar .ql-dot {
+    width: 7px;
+    height: 7px;
+    box-shadow: none;
+    border: 1px solid #000;
+  }
+  .ql-menu {
+    position: fixed;
+    width: 290px;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--color-panel);
+    border: 1px solid var(--color-line2);
+    box-shadow: 0 20px 50px -20px rgb(0 0 0 / 0.9);
+    z-index: 90;
+  }
+  .ql-menu-item {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 8px;
+    font-size: 14.5px;
+    text-align: left;
+    color: var(--color-ink);
+  }
+  .ql-menu-item:hover {
+    background: rgb(244 246 239 / 0.06);
+  }
+  .ql-menu-item.bad {
+    color: #ffb3aa;
+  }
+
+  /* Accordion (docs FAQ). */
+  .ql-acc-item {
+    border-top: 1px solid var(--color-line);
+  }
+  .ql-acc-rule {
+    height: 2px;
+    width: 0;
+    background: var(--color-lime);
+    transition: width 0.6s var(--ease);
+  }
+  .ql-acc-item[data-open="true"] .ql-acc-rule {
+    width: 100%;
+  }
+  .ql-acc-body {
+    color: var(--color-muted);
+  }
+
+  /* Footer: dark slate with link columns. */
+  .ql-footer {
+    background: #15171b;
+    color: rgb(244 246 239 / 0.8);
+    font-size: 14px;
+    line-height: 22px;
+  }
+  .ql-footer h3 {
+    font-weight: 600;
+    color: var(--color-ink);
+    margin-bottom: 8px;
+  }
+  .ql-footer a:hover {
+    color: var(--color-lime);
+  }
+}
+
+/* Reveal on scroll (only when JS set html.js before paint; content stays visible without JS). */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+html.js [data-reveal].on {
+  opacity: 1;
+  transform: none;
+}
+html.js .ql-rise {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+}
+html.js .ql-rise.on {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.001ms !important;
+  }
+  .ql-spin {
+    animation: ql-spin 1s linear infinite !important;
+  }
+  .ql-cacard.a {
+    transform: rotate(-6deg);
+  }
+  .ql-cacard.b {
+    transform: rotate(4deg);
+  }
+}

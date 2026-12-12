@@ -1,0 +1,15 @@
+.git
+node_modules
+.next
+.next-e2e*
+.env*
+*.pem
+*.key
+.vercel
+contracts/lib
+contracts/out
+contracts/cache
+contracts/broadcast
+*.tsbuildinfo
+Dockerfile
+.dockerignore

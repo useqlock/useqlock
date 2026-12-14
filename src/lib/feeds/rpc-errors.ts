@@ -59,6 +59,8 @@ export function redact(text: unknown, max = 300): string {
   // Cut first: the patterns below must never run over an unbounded upstream body.
   return String(text ?? "")
     .slice(0, 2_000)
+    // A key split by the cut would be too short to match below: drop the partial run at the edge.
+    .replace(/[A-Za-z0-9_-]+$/, "")
     .replace(/[a-z][a-z0-9+.-]{0,30}:\/\/\S+/gi, "[url]")
     .replace(/\b[\w-]+(\.[\w-]+)+\/\S*/g, "[url]")
     .replace(/[A-Za-z0-9_-]{24,}/g, "[key]")

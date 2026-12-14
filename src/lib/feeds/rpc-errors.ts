@@ -56,8 +56,10 @@ export function upstreamError<E>(error: { message?: unknown; code?: unknown; dat
 
 /** Masks URLs, hosts with a path and long key-like tokens, for the server log only. */
 export function redact(text: unknown, max = 300): string {
+  // Cut first: the patterns below must never run over an unbounded upstream body.
   return String(text ?? "")
-    .replace(/[a-z][a-z0-9+.-]*:\/\/\S+/gi, "[url]")
+    .slice(0, 2_000)
+    .replace(/[a-z][a-z0-9+.-]{0,30}:\/\/\S+/gi, "[url]")
     .replace(/\b[\w-]+(\.[\w-]+)+\/\S*/g, "[url]")
     .replace(/[A-Za-z0-9_-]{24,}/g, "[key]")
     .slice(0, max);

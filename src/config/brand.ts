@@ -22,8 +22,8 @@ const SLUG = "qlock";
 /** Shown upper case everywhere. The only place the ticker is written. */
 const TICKER = "QLOCK";
 const DOMAIN = "useqlock.xyz";
-/** X account of the project. The order says "https://x.com/" (not created yet), so empty: hides X links, twitter:site and sameAs. */
-const X_HANDLE: string = "";
+/** X account of the project (x.com/useqlock_xyz). Empty would hide X links, twitter:site and sameAs. */
+const X_HANDLE: string = "useqlock_xyz";
 
 export const BRAND = {
   name: NAME,

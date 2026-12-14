@@ -11,5 +11,5 @@ test("identity follows the order: no X, no public repository, CA TBA, domain not
   assert.equal(hasGithub, false);
   assert.equal(BRAND.ca, "TBA");
   assert.equal(TOKEN.isLive, false);
-  assert.equal(DOMAIN_LIVE, false);
+  assert.equal(DOMAIN_LIVE, true);
 });

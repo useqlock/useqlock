@@ -9,8 +9,9 @@ const CA: string = "TBA";
  * True once the domain serves this site. While false, pages carry noindex and a production host that is not the domain is served
  * as is instead of redirecting to a domain that does not serve the site.
  * 12 Dec 2026: useqlock.xyz was bought that day and does not resolve yet (NXDOMAIN), so false. The lead flips it once it serves.
+ * 14 Dec 2026: useqlock.xyz serves this site (Cloudflare + Coolify, /api/health ok on chain 4663), so true.
  */
-export const DOMAIN_LIVE = false;
+export const DOMAIN_LIVE = true;
 
 export const isAddress = (v: string): v is `0x${string}` => /^0x[0-9a-fA-F]{40}$/.test(v);
 

@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/site/PageHero";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { shortAddress } from "@/config/brand";
@@ -42,10 +43,14 @@ export default async function HandlePage({ params }: { params: Promise<{ handle:
   if (!h) notFound();
   if (!registryLive())
     return (
-      <div className="ql-wrap grid gap-4 pb-24 pt-14">
-        <h1 className="ql-h2">@{h}</h1>
-        <p className="ql-body">QlockRegistry is not deployed yet, so nobody has claimed any handle.</p>
-      </div>
+      <>
+        <PageHero eyebrow="X handle" title={<>@{h}</>} lead="QlockRegistry is not deployed yet, so nobody has claimed any handle." />
+        <div className="ql-wrap grid gap-4 pb-24 pt-12">
+          <Link href={`/check?handle=${h}`} className="ql-btn w-fit">
+            Check a CA against @{h}
+          </Link>
+        </div>
+      </>
     );
   const data = await readHandle(h).catch(() => null);
   const now = unixNow();
@@ -106,15 +111,18 @@ export default async function HandlePage({ params }: { params: Promise<{ handle:
     </div>
   );
   return (
-    <div className="ql-wrap grid gap-8 pb-24 pt-14">
-      <div className="grid gap-3">
-        <p className="ql-label">X handle</p>
-        <h1 className="ql-h1">@{h}</h1>
-        <p className="ql-lead max-w-[70ch]">
+    <>
+    <PageHero
+      eyebrow="X handle"
+      title={<>@{h}</>}
+      lead={
+        <>
           Every signer that claimed this handle: claims with a valid X proof first, then the rest. Claiming reserves nothing: anyone can claim any handle, so a claim counts only when the X post it
           names was written by @{h} and contains the signer&apos;s address.
-        </p>
-      </div>
+        </>
+      }
+    />
+    <div className="ql-wrap grid gap-8 pb-24 pt-12">
       {!data ? <p className="ql-alert">The chain could not be read just now. Reload in a moment.</p> : null}
       {data && data.rows.length === 0 ? <p className="ql-body" data-testid="handle-empty">Nobody has claimed @{h} on QLOCK.</p> : null}
       {groups && data && data.rows.length ? (
@@ -153,5 +161,6 @@ export default async function HandlePage({ params }: { params: Promise<{ handle:
         Check a CA against @{h}
       </Link>
     </div>
+    </>
   );
 }

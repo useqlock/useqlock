@@ -54,10 +54,10 @@ writeFileSync(p("public/brand/mark.webp"), maskBuf);
 if (squareSrc) writeFileSync(p("public/brand/qlock-logo.webp"), await sharp(readFileSync(squareSrc)).resize(1024, 1024).webp({ quality: 88 }).toBuffer());
 if (bannerSrc) writeFileSync(p("public/brand/qlock-banner.webp"), await sharp(readFileSync(bannerSrc)).resize(1500, 500).webp({ quality: 86 }).toBuffer());
 
-// App icons: the mark on the site's dark tile, about 72 % of the tile.
-const tile = async (size) =>
+// App icons: the mark on the site's dark tile, about 72 % of the tile; tiny favicons fill more of it so the mark stays legible.
+const tile = async (size, k = size <= 16 ? 0.96 : size <= 32 ? 0.86 : 0.72) =>
   sharp({ create: { width: size, height: size, channels: 4, background: NIGHT } })
-    .composite([{ input: await sharp(square).resize(Math.round(size * 0.72), Math.round(size * 0.72)).png().toBuffer(), gravity: "center" }])
+    .composite([{ input: await sharp(square).resize(Math.round(size * k), Math.round(size * k), { kernel: "lanczos3" }).sharpen().png().toBuffer(), gravity: "center" }])
     .png()
     .toBuffer();
 writeFileSync(p("src/app/icon.png"), await tile(192));

@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/site/PageHero";
 import Link from "next/link";
 import { BRAND, CHAIN, explorerAddress } from "@/config/brand";
 import { CONTRACTS, POWERS, registryLive } from "@/config/contracts";
@@ -17,12 +18,10 @@ const FAQ = [
 
 export default function Docs() {
   return (
-    <div className="ql-wrap grid max-w-[900px] gap-14 pb-24 pt-14">
+    <>
+      <PageHero eyebrow="Docs" title={<>How {BRAND.name} works</>} lead={LOCKS_NOTHING} />
+      <div className="ql-wrap grid gap-14 pb-24 pt-12 [&>section]:max-w-[900px]">
       <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(faqLd(FAQ))} />
-      <div className="grid gap-3">
-        <h1 className="ql-h1 ql-rise">How {BRAND.name} works</h1>
-        <p className="ql-lead ql-rise">{LOCKS_NOTHING}</p>
-      </div>
 
       <section className="grid gap-3" id="flow">
         <h2 className="ql-h2">The flow</h2>
@@ -119,5 +118,6 @@ export default function Docs() {
         ))}
       </section>
     </div>
+    </>
   );
 }

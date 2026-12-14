@@ -14,6 +14,7 @@ import { HOME_DESCRIPTION, HOME_TITLE, siteLd } from "@/lib/seo";
 
 // Self-hosted, SIL Open Font License (src/fonts/OFL-*.txt).
 const sans = localFont({ src: [{ path: "../fonts/inter-latin.woff2", weight: "100 900", style: "normal" }], variable: "--font-inter", display: "swap" });
+const grotesk = localFont({ src: [{ path: "../fonts/spacegrotesk-latin.woff2", weight: "300 700", style: "normal" }], variable: "--font-grotesk", display: "swap" });
 const mono = localFont({ src: [{ path: "../fonts/jetbrainsmono-latin.woff2", weight: "100 800", style: "normal" }], variable: "--font-jbmono", display: "swap" });
 
 export const metadata: Metadata = {
@@ -25,17 +26,17 @@ export const metadata: Metadata = {
   ...(DOMAIN_LIVE ? {} : { robots: { index: false, follow: true } }),
 };
 
-export const viewport: Viewport = { themeColor: "#000000", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#111111", colorScheme: "dark" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${grotesk.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         {/* Motion gate before first paint (skipped under reduced motion); see components/site/Motion.tsx */}
         <script dangerouslySetInnerHTML={{ __html: MOTION_BOOT }} />
       </head>
       <body>
-        <a className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-full focus:bg-lime focus:px-4 focus:py-2 focus:text-black" href="#main">
+        <a className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-black" href="#main">
           Skip to content
         </a>
         <JsonLd data={siteLd} />

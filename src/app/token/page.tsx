@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/site/PageHero";
 import { BRAND, CHAIN, TOKEN, buyUrl } from "@/config/brand";
 import { CaPill } from "@/components/site/CaPill";
 import { pageMeta } from "@/lib/seo";
@@ -6,16 +7,23 @@ export const metadata = pageMeta({ path: "/token", title: `${BRAND.symbol}, the 
 
 export default function TokenPage() {
   return (
-    <div className="ql-wrap grid max-w-[860px] gap-10 pb-24 pt-14">
-      <div className="grid gap-3">
-        <h1 className="ql-h1 ql-rise">{BRAND.symbol}, the QLOCK token</h1>
-        <p className="ql-lead ql-rise">
-          The {BRAND.symbol} token on {CHAIN.name}. {TOKEN.isLive ? "Its contract address is below; it is the only one." : "It has not launched; the contract address is TBA."} QLOCK itself never needs it:
-          checking is free, and registering or announcing costs only gas.
-        </p>
-      </div>
-      <div className="max-w-[560px]">
-        <CaPill testid="ca-pill-token" />
+    <>
+      <PageHero
+        eyebrow="Token"
+        title={<>{BRAND.symbol}, the QLOCK token</>}
+        lead={
+          <>
+            The {BRAND.symbol} token on {CHAIN.name}. {TOKEN.isLive ? "Its contract address is below; it is the only one." : "It has not launched; the contract address is TBA."} QLOCK itself never needs it:
+            checking is free, and registering or announcing costs only gas.
+          </>
+        }
+      />
+      <div className="ql-wrap grid gap-10 pb-24 pt-12 [&>*]:max-w-[860px]">
+      <div className="flex !max-w-[640px] flex-wrap items-center gap-5">
+        <img src="/brand/qlock-logo.webp" alt={`${BRAND.symbol} token logo`} width={88} height={88} className="size-[88px] shrink-0 rounded-full border border-line2" data-testid="token-logo" />
+        <div className="min-w-0 flex-1 basis-[280px]">
+          <CaPill testid="ca-pill-token" />
+        </div>
       </div>
       <p className="ql-body">
         {TOKEN.isLive ? (
@@ -38,5 +46,6 @@ export default function TokenPage() {
         <p className="ql-small">None of this exists yet. There is no promise of value, price or return. Registering, announcing and checking stay free.</p>
       </section>
     </div>
+    </>
   );
 }

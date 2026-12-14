@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/site/PageHero";
 import { CheckRunner } from "@/components/check/CheckRunner";
 import { CHAIN } from "@/config/brand";
 import { pageMeta } from "@/lib/seo";
@@ -13,14 +14,11 @@ export default async function CheckPage({ searchParams }: { searchParams: Promis
   const ca = typeof q.ca === "string" ? q.ca.slice(0, 64) : "";
   const handle = typeof q.handle === "string" ? q.handle.slice(0, 20) : "";
   return (
-    <div className="ql-wrap grid gap-8 pb-24 pt-14">
-      <div className="grid max-w-[760px] gap-3">
-        <h1 className="ql-h1 ql-rise">Check a CA</h1>
-        <p className="ql-lead ql-rise">
-          Paste the contract address you were given and the X handle of the project it should belong to. No wallet needed.
-        </p>
-      </div>
+    <>
+      <PageHero eyebrow="Check · no wallet needed" title="Check a CA" lead="Paste the contract address you were given and the X handle of the project it should belong to. No wallet needed." />
+      <div className="ql-wrap grid gap-8 pb-24 pt-12">
       <CheckRunner initialCa={ca} initialHandle={handle} />
     </div>
+    </>
   );
 }

@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/site/PageHero";
 import { pageMeta } from "@/lib/seo";
 import { registryLive } from "@/config/contracts";
 
@@ -5,11 +6,9 @@ export const metadata = pageMeta({ path: "/roadmap", title: "Roadmap | QLOCK", d
 
 export default function Roadmap() {
   return (
-    <div className="ql-wrap grid max-w-[860px] gap-10 pb-24 pt-14">
-      <div className="grid gap-3">
-        <h1 className="ql-h1 ql-rise">Roadmap</h1>
-        <p className="ql-lead ql-rise">Built means it runs from this repository today. Planned means planned: nothing below the line exists yet.</p>
-      </div>
+    <>
+      <PageHero eyebrow="Built and planned" title="Roadmap" lead="Built means it runs from this repository today. Planned means planned: nothing below the line exists yet." />
+      <div className="ql-wrap grid gap-10 pb-24 pt-12 [&>*]:max-w-[860px]">
       <section className="ql-panel grid gap-3 p-6">
         <div className="flex flex-wrap items-center gap-3">
           <h2 className="ql-h3">Stage 1</h2>
@@ -34,5 +33,6 @@ export default function Roadmap() {
         </ul>
       </section>
     </div>
+    </>
   );
 }

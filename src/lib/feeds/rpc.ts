@@ -2,11 +2,15 @@ import "server-only";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { CHAIN, serverRpc } from "@/config/brand";
 import { readCappedResponse } from "@/lib/server/capped";
+import { GENERIC_REFUSAL, RANGE_REFUSAL, isRevert, redact, revertData, upstreamError } from "@/lib/feeds/rpc-errors";
 
 /*
  * JSON-RPC reads against Robinhood Chain from the server. The configured
  * endpoint is tried first, then the public fallback. Reads only: nothing here
  * signs or sends a transaction.
+ *
+ * No text from an upstream answer is put into an RpcError: a node's message can carry its own URL, and the private
+ * endpoint's URL carries its key. Errors hold fixed texts from rpc-errors.ts; the server log keeps the node's words redacted.
  */
 
 /**
@@ -69,15 +73,9 @@ async function post(url: string, body: unknown) {
   try {
     const res = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), cache: "no-store", signal: ctrl.signal });
     if (!res.ok || !res.body) {
-      // Keep the node's own words (a refused range, a rate limit) instead of a bare status code.
-      const t = res.body ? await readCappedResponse(res, 4_000).catch(() => null) : null;
-      let m = "";
-      try {
-        m = (JSON.parse(t ?? "") as { error?: { message?: string } }).error?.message ?? "";
-      } catch {
-        // not JSON
-      }
-      throw new RpcError(`RPC ${res.status}${m ? `: ${m.slice(0, 200)}` : ""}`, false, null, res.status);
+      // Only the status code: the body is the node's own words and may name its URL.
+      if (res.body) await res.body.cancel().catch(() => undefined);
+      throw new RpcError(res.status === 429 ? "RPC 429: Too Many Requests" : `RPC ${res.status}`, false, null, res.status);
     }
     const text = await readCappedResponse(res, MAX_RESPONSE_BYTES);
     if (text === null) {
@@ -124,12 +122,11 @@ export async function rpc<T>(method: string, params: unknown[]): Promise<T> {
         error?: { message: string; code?: number; data?: unknown };
       };
       if (body.error) {
-        const data = typeof body.error.data === "string" && /^0x[0-9a-fA-F]*$/.test(body.error.data) ? body.error.data.slice(0, 2_000) : null;
         // A revert is an answer, not an outage: do not try the next endpoint. The same goes for a
         // transaction the node refused (nonce, funds, fee): retrying elsewhere cannot change that.
-        if (/revert/i.test(body.error.message) || body.error.code === 3) throw new RpcError(body.error.message, true, data);
-        if (method === "eth_sendRawTransaction" || method === "eth_estimateGas") throw new RpcError(body.error.message, true, data);
-        throw new RpcError(body.error.message);
+        // Only fixed texts and validated revert data leave here (rpc-errors.ts).
+        if (!isRevert(body.error)) console.warn(`[rpc] ${method} refused: ${redact(body.error.message)}`);
+        throw upstreamError(body.error, RpcError, method);
       }
       preferred = i;
       return body.result as T;
@@ -195,7 +192,7 @@ export async function rpcBatchAnswers(calls: { method: string; params: unknown[]
       const out: BatchAnswer[] = calls.map(() => ({ kind: "failed" }));
       for (const e of body) {
         if (typeof e.id !== "number" || e.id < 0 || e.id >= calls.length) continue;
-        if (e.error) out[e.id] = /revert/i.test(e.error.message ?? "") || e.error.code === 3 ? { kind: "revert", data: typeof e.error.data === "string" ? e.error.data : undefined } : { kind: "failed" };
+        if (e.error) out[e.id] = /revert/i.test(e.error.message ?? "") || e.error.code === 3 ? { kind: "revert", data: revertData(e.error.data) ?? undefined } : { kind: "failed" };
         else if (e.result !== undefined) out[e.id] = { kind: "ok", result: e.result };
       }
       return out;
@@ -205,6 +202,9 @@ export async function rpcBatchAnswers(calls: { method: string; params: unknown[]
   }
   return calls.map(() => ({ kind: "failed" }));
 }
+
+/** A refusal about the query itself (too many logs, a span over the node's limit), not about one provider's plan. */
+const rangeRefusal = (m: unknown) => typeof m === "string" && /range|limit|results|exceed|spans/i.test(m) && !/plan|personal token|archive/i.test(m);
 
 export const ethCall = (to: string, data: string) => rpc<string>("eth_call", [{ to, data }, "latest"]);
 
@@ -254,15 +254,18 @@ export async function rpcCapped<T>(method: string, params: unknown[], maxBytes: 
         continue;
       }
       if (!res.ok) {
-        // Some nodes answer a refused query with HTTP 400 and a JSON-RPC error body: keep its message.
+        // Some nodes answer a refused query with HTTP 400 and a JSON-RPC error body: its words decide whether the refusal is
+        // about the query (final) but are never kept in the error.
         const t = await readCappedResponse(res, 4_000).catch(() => null);
-        let m = `RPC ${res.status}`;
+        let m = "";
         try {
-          m = (JSON.parse(t ?? "") as { error?: { message?: string } }).error?.message ?? m;
+          m = (JSON.parse(t ?? "") as { error?: { message?: string } }).error?.message ?? "";
         } catch {
           // not JSON
         }
-        throw new RpcError(res.status === 429 ? `RPC 429: ${m}` : m, /range|limit|results|exceed|spans/i.test(m) && !/plan|personal token|archive/i.test(m), null, res.status);
+        if (res.status === 429) throw new RpcError("RPC 429: Too Many Requests", false, null, 429);
+        const range = rangeRefusal(m);
+        throw new RpcError(range ? RANGE_REFUSAL : `RPC ${res.status}`, range, null, res.status);
       }
       const text = await readCappedResponse(res, maxBytes);
       if (text === null) {
@@ -278,7 +281,11 @@ export async function rpcCapped<T>(method: string, params: unknown[], maxBytes: 
       if (isBusyBody(body)) throw new RpcError("RPC 429: Too Many Requests", false, null, 429);
       // A refusal about the query (too many logs, span over the node's limit) is final; a refusal that only
       // reflects one provider's plan is not, so the next endpoint is tried.
-      if (body.error) throw new RpcError(body.error.message, /range|limit|results|exceed|spans/i.test(body.error.message) && !/plan|personal token|archive/i.test(body.error.message));
+      if (body.error) {
+        const range = rangeRefusal(body.error.message);
+        if (!range) console.warn(`[rpc] ${method} refused: ${redact(body.error.message)}`);
+        throw new RpcError(range ? RANGE_REFUSAL : GENERIC_REFUSAL, range);
+      }
       preferred = i;
       return body.result as T;
     } catch (error) {

@@ -5,4 +5,4 @@
  * never boots.
  */
 export const MOTION_BOOT =
-  "(function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.visibilityState==='hidden')return;var d=document.documentElement;d.classList.add('js');setTimeout(function(){if(window.__qlMotion)return;document.querySelectorAll('[data-reveal],.ql-rise').forEach(function(e){e.classList.add('on')})},1200)}catch(e){}})();";
+  "(function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.visibilityState==='hidden')return;var d=document.documentElement;d.classList.add('js');setTimeout(function(){if(window.__qlMotion)return;document.querySelectorAll('[data-reveal],.ql-rise,.ql-seal-in').forEach(function(e){e.classList.add('on')})},1200)}catch(e){}})();";

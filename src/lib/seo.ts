@@ -3,7 +3,7 @@ import { BRAND, CHAIN, hasGithub } from "@/config/brand";
 import { registrySentence } from "@/config/contracts";
 
 /** Share image version: bump when src/app/opengraph-image.jpg changes. */
-export const OG_V = "96e289e1";
+export const OG_V = "b93e16db";
 export const OG_ALT = `${BRAND.name}: check a contract address against the signature of the project's own X-bound signer on ${CHAIN.name}.`;
 
 export const HOME_TITLE = `${BRAND.name} | Check a contract address against the project's own signature`;

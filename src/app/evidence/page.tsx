@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/site/PageHero";
 import { CHAIN, explorerAddress, explorerTx, shortAddress } from "@/config/brand";
 import { CONTRACTS, DEPLOYED, EVIDENCE_TXS, TEAM_SIGNERS, registryLive } from "@/config/contracts";
 import { readIndex } from "@/lib/server/registry";
@@ -17,11 +18,9 @@ export default async function Evidence() {
   const outside = signers.filter((a) => !team.has(a)).length;
   const receipts: Rc[] = txs.length ? await rpcBatch<Rc>(txs.map((t) => ({ method: "eth_getTransactionReceipt", params: [t.hash] }))).catch(() => txs.map(() => null)) : [];
   return (
-    <div className="ql-wrap grid max-w-[1000px] gap-8 pb-24 pt-14">
-      <div className="grid gap-3">
-        <h1 className="ql-h1 ql-rise">Evidence</h1>
-        <p className="ql-lead ql-rise">The team&apos;s own transactions on {CHAIN.name}. Each line links to the explorer; gas is read from the receipt when this page loads, never typed in.</p>
-      </div>
+    <>
+      <PageHero eyebrow="Proof · read from receipts" title="Evidence" lead={<>The team&apos;s own transactions on {CHAIN.name}. Each line links to the explorer; gas is read from the receipt when this page loads, never typed in.</>} />
+      <div className="ql-wrap grid gap-8 pb-24 pt-12 [&>*]:max-w-[1000px]">
       {registryLive() ? (
         <p className="text-[15px]">
           QlockRegistry:{" "}
@@ -77,5 +76,6 @@ export default async function Evidence() {
         </div>
       )}
     </div>
+    </>
   );
 }

@@ -240,7 +240,10 @@ export function AnnounceDesk() {
 
       {/* 1. claim */}
       <section className="ql-panel grid gap-4 p-5 md:p-7" data-testid="step-register">
-        <h2 className="ql-h3">1. Claim your X handle</h2>
+        <div className="grid gap-1.5">
+          <p className="ql-label">Step 01</p>
+          <h2 className="ql-h3">Claim your X handle</h2>
+        </div>
         <p className="ql-body">
           The connected wallet becomes a signer for the handle. Claiming reserves nothing (others can claim the same handle); it counts once the official account posts the text below.
         </p>
@@ -307,7 +310,10 @@ export function AnnounceDesk() {
 
       {/* 2. optional SLH-DSA key */}
       <section className="ql-panel grid gap-4 p-5 md:p-7" data-testid="step-slh">
-        <h2 className="ql-h3">2. Optional: an SLH-DSA key</h2>
+        <div className="grid gap-1.5">
+          <p className="ql-label">Step 02</p>
+          <h2 className="ql-h3">Optional: an SLH-DSA key</h2>
+        </div>
         <p className="ql-body">
           Made in this browser with the noble post-quantum library (SLH-DSA-SHA2-128s, FIPS 205). The secret key is stored here, encrypted under your passphrase (AES-256-GCM, PBKDF2-SHA512); it
           never leaves this browser unless you download the backup. Only the 32-byte public key goes on chain.
@@ -352,7 +358,10 @@ export function AnnounceDesk() {
 
       {/* 3. announce */}
       <section className="ql-panel grid gap-4 p-5 md:p-7" data-testid="step-announce">
-        <h2 className="ql-h3">3. Announce a contract address</h2>
+        <div className="grid gap-1.5">
+          <p className="ql-label">Step 03</p>
+          <h2 className="ql-h3">Announce a contract address</h2>
+        </div>
         <p className="ql-body">Needs an active claim. One transaction per address. Announcing does not make a token good; it records that this signer says the address is the project&apos;s.</p>
         <div className="grid gap-4 md:grid-cols-2">
           <label className="grid gap-1.5">
@@ -390,7 +399,10 @@ export function AnnounceDesk() {
 
       {/* 4. revoke */}
       <section className="ql-panel grid gap-4 p-5 md:p-7" data-testid="step-revoke">
-        <h2 className="ql-h3">4. Your announcements</h2>
+        <div className="grid gap-1.5">
+          <p className="ql-label">Step 04</p>
+          <h2 className="ql-h3">Your announcements</h2>
+        </div>
         {!me ? <p className="ql-body">Connect to list them. Anyone can see them on your signer page.</p> : null}
         {me && mine.length === 0 ? <p className="ql-body">None yet.</p> : null}
         {mine.map((m) => (

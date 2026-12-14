@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/site/PageHero";
 import Link from "next/link";
 import { explorerAddress, explorerTx, shortAddress } from "@/config/brand";
 import { CONTRACTS, registryLive } from "@/config/contracts";
@@ -56,11 +57,9 @@ export default async function SignersPage() {
   const idx = registryLive() ? await readIndex({ fresh: true }).catch(() => null) : null;
   const handles = idx ? Object.values(idx.handles).sort() : [];
   return (
-    <div className="ql-wrap grid gap-8 pb-24 pt-14">
-      <div className="grid max-w-[760px] gap-3">
-        <h1 className="ql-h1">Signers and announcements</h1>
-        <p className="ql-lead">Every event of QlockRegistry, newest first, read from its log on chain when this page loads. A claim listed here is not proven until its X post is checked.</p>
-      </div>
+    <>
+      <PageHero eyebrow="Registry event log" title="Signers and announcements" lead="Every event of QlockRegistry, newest first, read from its log on chain when this page loads. A claim listed here is not proven until its X post is checked." />
+      <div className="ql-wrap grid gap-8 pb-24 pt-12">
       {!registryLive() ? (
         <div className="ql-panel p-6" data-testid="signers-off">
           <p className="font-semibold">Not deployed yet.</p>
@@ -107,5 +106,6 @@ export default async function SignersPage() {
         </>
       )}
     </div>
+    </>
   );
 }

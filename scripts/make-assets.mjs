@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Placeholder brand art drawn here (no third-party art): the mark (white on transparent, used as a CSS mask), the favicon
 // set and the share image. The owner's files replace them through scripts/apply-owner-assets.mjs; once that has run, do not
-// run this script again (it would overwrite the owner's mark).
+// run this script again (it would overwrite the owner's mark). Applied on 13 Dec 2026: do not run.
 //   node scripts/make-assets.mjs
 import sharp from "sharp";
 import { mkdirSync, writeFileSync } from "node:fs";

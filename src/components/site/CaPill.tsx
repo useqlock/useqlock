@@ -9,7 +9,7 @@ export function CaPill({ testid = "ca-pill" }: { testid?: string }) {
   const [done, setDone] = useState(false);
   const live = TOKEN.isLive;
   return (
-    <div className="flex min-w-0 items-center gap-2 rounded-lg border border-line bg-white/[0.03] py-1.5 pl-3 pr-1.5" data-testid={testid}>
+    <div className="flex min-w-0 items-center gap-2 rounded-full border border-line bg-white/[0.03] py-1 pl-4 pr-1" data-testid={testid}>
       <span className="ql-label shrink-0">{BRAND.symbol} CA</span>
       <span className={`ql-mono min-w-0 flex-1 text-[12.5px] ${live ? "[overflow-wrap:anywhere]" : "truncate"}`}>{live ? BRAND.ca : "TBA — not launched yet"}</span>
       {live ? (

@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/site/PageHero";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { explorerAddress, explorerTx, isAddress, shortAddress } from "@/config/brand";
@@ -23,10 +24,15 @@ export default async function SignerPage({ params }: { params: Promise<{ address
   const a = address.toLowerCase();
   if (!registryLive())
     return (
-      <div className="ql-wrap grid gap-4 pb-24 pt-14">
-        <h1 className="ql-h2">Signer {shortAddress(a)}</h1>
-        <p className="ql-body">QlockRegistry is not deployed yet, so no signer has any record.</p>
-      </div>
+      <>
+        <PageHero eyebrow="Signer" title={a} mono lead="QlockRegistry is not deployed yet, so no signer has any record." />
+        <div className="ql-wrap grid gap-4 pb-24 pt-12">
+          <div className="ql-panel grid gap-2 p-6" data-testid="signer-off">
+            <p className="ql-label">Not deployed yet</p>
+            <p className="ql-body">Once QlockRegistry is on chain, this page lists the signer&apos;s handle claims, its SLH-DSA key and every contract address it announced, read from the chain.</p>
+          </div>
+        </div>
+      </>
     );
   let data: Awaited<ReturnType<typeof readSigner>> | null = null;
   let failed = false;
@@ -41,21 +47,24 @@ export default async function SignerPage({ params }: { params: Promise<{ address
   const keyEvents = (idx?.events ?? []).filter((e) => e.kind === "SlhKeySet" && e.signer === a);
   const now = unixNow();
   return (
-    <div className="ql-wrap grid gap-10 pb-24 pt-14">
-      <div className="grid gap-3">
-        <p className="ql-label">Signer</p>
-        <h1 className="ql-h2 ql-mono ql-break text-[28px] leading-9 md:text-[34px]">{a}</h1>
-        <p className="ql-body">
-          <a className="ql-link" href={explorerAddress(a)} target="_blank" rel="noreferrer">
-            Open on the explorer
-          </a>
-        </p>
-      </div>
+    <>
+    <PageHero
+      eyebrow="Signer"
+      title={a}
+      mono
+      lead={
+        <a className="ql-link text-[16px]" href={explorerAddress(a)} target="_blank" rel="noreferrer">
+          Open on the explorer
+        </a>
+      }
+    />
+    <div className="ql-wrap grid gap-10 pb-24 pt-12">
       {failed || !data ? (
         <p className="ql-alert">The chain could not be read just now. Reload in a moment.</p>
       ) : (
         <>
           <section className="grid gap-3">
+            <p className="ql-label">01</p>
             <h2 className="ql-h3">Handle claims</h2>
             {data.registrations.length === 0 ? <p className="ql-body">This address has never claimed a handle, so its announcements count for no one.</p> : null}
             <div className="grid gap-3">
@@ -78,7 +87,8 @@ export default async function SignerPage({ params }: { params: Promise<{ address
               })}
             </div>
           </section>
-          <section className="grid gap-3">
+          <section className="ql-panel grid gap-3 p-6">
+            <p className="ql-label">02</p>
             <h2 className="ql-h3">SLH-DSA key</h2>
             {data.slh.setAt ? (
               <p className="ql-body">
@@ -102,6 +112,7 @@ export default async function SignerPage({ params }: { params: Promise<{ address
             ) : null}
           </section>
           <section className="grid gap-3">
+            <p className="ql-label">03</p>
             <h2 className="ql-h3">Announced contract addresses</h2>
             {data.tokens.length === 0 ? <p className="ql-body">None yet.</p> : null}
             {data.tokens.length ? (
@@ -139,5 +150,6 @@ export default async function SignerPage({ params }: { params: Promise<{ address
         </>
       )}
     </div>
+    </>
   );
 }

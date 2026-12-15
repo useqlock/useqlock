@@ -45,7 +45,7 @@ export const BRAND = {
   hasX: X_HANDLE.length > 0,
   xHandle: X_HANDLE ? `@${X_HANDLE}` : "",
   /** Public source repository. None yet: empty hides the footer link, sameAs, llms.txt and /api/proof source. */
-  github: "" as string,
+  github: "https://github.com/useqlock/useqlock" as string,
   ca: CA,
 } as const;
 

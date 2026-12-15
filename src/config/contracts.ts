@@ -1,7 +1,7 @@
 import { isAddress } from "@/config/brand";
 
 /*
- * QlockRegistry on Robinhood Chain. Not deployed yet (12 Dec 2026): the address, deploy block and deploy transaction live here
+ * QlockRegistry on Robinhood Chain, deployed 15 Dec 2026: the address, deploy block and deploy transaction live here
  * (one place) and every page, /api/proof and llms.txt read them. Empty address = "not deployed yet" everywhere.
  *
  * The contract has no parameters: no fee, no bond, no owner, no pause, no upgrade. Fixed rules (constants in the source):
@@ -9,9 +9,9 @@ import { isAddress } from "@/config/brand";
  *   most 100 rows. Reasons in the internal notes ("Parameters").
  */
 export const DEPLOYED = {
-  registry: "" as string,
-  deployBlock: 0,
-  deployTx: "" as string,
+  registry: "0xf8dceb20115cddd418602a5b59593ccc4b13e8ca" as string,
+  deployBlock: 138645591,
+  deployTx: "0x6c305924fa339d54ed5b41b85cb49631b2ea6bbd9493b225149c4331d30b27ea" as string,
 };
 
 /** Local end-to-end runs (anvil, RPC on 127.0.0.1) may point the site at their own deployment. Ignored on any other RPC. */

@@ -84,7 +84,7 @@ export default async function SignersPage() {
           ) : null}
           <section className="grid gap-3">
             <h2 className="ql-h3">Event log</h2>
-            {idx.events.length === 0 ? <p className="ql-body">No events yet.</p> : null}
+            {idx.events.length === 0 ? <p className="ql-body" data-testid="signers-empty">No claims yet: QlockRegistry is on chain, and no signer has claimed a handle or announced a contract address so far.</p> : null}
             <ol className="ql-panel divide-y divide-line" data-testid="event-log">
               {idx.events.slice(0, 200).map((e) => (
                 <li key={e.tx + e.logIndex} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-[15px]">

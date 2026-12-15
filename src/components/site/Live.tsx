@@ -128,6 +128,10 @@ export function RegistryStats({ fixed }: { fixed: [string, string][] }) {
         <p className="ql-stat-note" data-testid="counts-off">
           QlockRegistry is not deployed yet, so nothing is announced. The count will be read from the contract, never typed in.
         </p>
+      ) : n === 0 ? (
+        <p className="ql-stat-note" data-testid="counts-empty">
+          QlockRegistry is on chain and no contract address has been announced yet. The count is read from the contract.
+        </p>
       ) : null}
     </div>
   );

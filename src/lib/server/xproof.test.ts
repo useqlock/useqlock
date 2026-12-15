@@ -54,7 +54,7 @@ test("both X endpoints unreachable: the mirror answers and the result names it",
   const asked: string[] = [];
   const f: Fetcher = async (m) => (asked.push(m.name), m.name === "api.fxtwitter.com" ? { ...post("project"), source: m.name } : { kind: "down" });
   const r = await checkProof("project", signer, 77n, f);
-  // Read and judged (the registry in the line is empty before deploy, so the judgement itself is not "proven" here).
+  // Read and judged from the mirror; the result names the mirror it came from.
   assert.equal(r.author, "project");
   assert.notEqual(r.status, "unreachable");
   assert.equal(r.mirror, "api.fxtwitter.com");
@@ -68,4 +68,14 @@ test("a post from X's own endpoint has no mirror name", async () => {
   const r = await checkProof("project", signer, 77n, f);
   assert.equal(r.accountId, "9");
   assert.equal(r.mirror, null);
+});
+
+test("with the mainnet registry deployed, a post carrying its proof line is proven and a line naming another registry is not", async () => {
+  assert.equal(CONTRACTS.registry, "0xf8dceb20115cddd418602a5b59593ccc4b13e8ca");
+  const ok: Fetcher = async (m) => (m.name.startsWith("cdn.") ? { ...post("project", "9"), source: m.name } : { kind: "down" });
+  assert.equal((await checkProof("project", signer, 77n, ok)).status, "proven");
+  const other = line.replace(CONTRACTS.registry, "0x00000000000000000000000000000000000000bb");
+  const bad: Fetcher = async (m) =>
+    m.name.startsWith("cdn.") ? { kind: "post" as const, post: { author: "project", text: other, createdAt: 1, id: "77", accountId: "9", edited: false }, source: m.name } : { kind: "down" };
+  assert.notEqual((await checkProof("project", signer, 77n, bad)).status, "proven");
 });

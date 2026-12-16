@@ -1,5 +1,5 @@
 import { PageHero } from "@/components/site/PageHero";
-import { BRAND, CHAIN, TOKEN, buyUrl } from "@/config/brand";
+import { BRAND, CHAIN, LAUNCHPAD, TOKEN, buyUrl } from "@/config/brand";
 import { CaPill } from "@/components/site/CaPill";
 import { pageMeta } from "@/lib/seo";
 
@@ -28,7 +28,7 @@ export default function TokenPage() {
       <p className="ql-body">
         {TOKEN.isLive ? (
           <a className="ql-link" href={buyUrl()} target="_blank" rel="noreferrer">
-            Open the token on its launchpad
+            Open the token on {LAUNCHPAD.name}
           </a>
         ) : (
           "At launch: the launchpad is TBA. Any address posted before this page shows one is not ours."

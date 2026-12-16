@@ -106,7 +106,7 @@ The site offers to add it when you connect.
 
 ## Token
 
-$QLOCK is the QLOCK token on Robinhood Chain. Contract address: announced on https://useqlock.xyz at launch. It has no promised value. Token features (a verification widget for project sites and a Telegram CA-check bot, paid in $QLOCK) are a Concept; registering, announcing and checking stay free.
+$QLOCK is the QLOCK token on Robinhood Chain. Contract address on Robinhood Chain: `0x9ff1d2d1ab7987a9973cdf8590449ad5ea2b7f31` (launched on Pons; the same address is on https://useqlock.xyz/token). It has no promised value. Token features (a verification widget for project sites and a Telegram CA-check bot, paid in $QLOCK) are a Concept; registering, announcing and checking stay free.
 
 ## Deploy your own
 

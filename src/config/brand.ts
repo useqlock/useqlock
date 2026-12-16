@@ -2,8 +2,8 @@
 // To publish the real token contract address, replace the value of CA below. The header pill, the footer, the token page
 // and every explorer link derive from it. Anything that is not a 0x + 40 hex address is treated as "not launched yet".
 
-/** Contract address of $QLOCK on Robinhood Chain. "TBA" until the token exists: anything that is not 0x + 40 hex reads as not launched. */
-const CA: string = "TBA";
+/** Contract address of $QLOCK on Robinhood Chain (launched on Pons, set 16 Dec 2026). Anything that is not 0x + 40 hex reads as not launched. */
+const CA: string = "0x9ff1d2d1ab7987a9973cdf8590449ad5ea2b7f31";
 
 /**
  * True once the domain serves this site. While false, pages carry noindex and a production host that is not the domain is served
@@ -119,8 +119,8 @@ export function chartUrl(address: string): string | null {
 }
 
 /**
- * Where $QLOCK launches: TBA in public copy (statements say "launchpad TBA"). Internal note: Pons on Robinhood Chain is the
- * likely launchpad, as for the owner's other launches. Before the CA is real, the buy button opens the launchpad home and says "At launch".
+ * Where $QLOCK launched: Pons on Robinhood Chain (CA set 16 Dec 2026). The buy link opens the token's Pons page; without a
+ * valid CA it would open the launchpad home and say "At launch".
  * QLOCK never needs the token: registering, announcing and checking are free (only gas for the writes).
  */
 export const LAUNCHPAD = {
